@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">Event Management System - Admin</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="admin.html" class="nav-link">Dashboard</a></li>
+                <li><a href="#" id="logoutBtn" class="nav-link">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-sidebar">
+            <button class="tab-button active" onclick="showTab('create-event')">Create Event</button>
+            <button class="tab-button" onclick="showTab('manage-events')">Manage Events</button>
+            <button class="tab-button" onclick="showTab('registrations')">Registrations</button>
+            <button class="tab-button" onclick="showTab('media')">Media Management</button>
+        </div>
+
+        <div class="admin-content">
+            <!-- Create Event Tab -->
+            <div id="create-event" class="tab-content active">
+                <h2>Create New Event</h2>
+                <form id="createEventForm">
+                    <div class="form-group">
+                        <label for="title">Event Title</label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventDate">Event Date & Time</label>
+                            <input type="datetime-local" id="eventDate" name="eventDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="capacity">Capacity</label>
+                            <input type="number" id="capacity" name="capacity" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <input type="text" id="category" name="category">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="organizer">Organizer</label>
+                        <input type="text" id="organizer" name="organizer">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Create Event</button>
+                </form>
+                <div id="createEventMessage" class="message"></div>
+            </div>
+
+            <!-- Manage Events Tab -->
+            <div id="manage-events" class="tab-content">
+                <h2>Manage Events</h2>
+                <div id="eventsManageContainer" class="events-grid">
+                    <p>Loading events...</p>
+                </div>
+            </div>
+
+            <!-- Registrations Tab -->
+            <div id="registrations" class="tab-content">
+                <h2>Event Registrations</h2>
+                <div class="filter-section">
+                    <select id="eventSelectReg" class="form-control">
+                        <option value="">Select Event</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="loadEventRegistrations()">Load Registrations</button>
+                </div>
+                <div id="registrationsContainer"></div>
+            </div>
+
+            <!-- Media Management Tab -->
+            <div id="media" class="tab-content">
+                <h2>Media Management</h2>
+                <div class="filter-section">
+                    <select id="eventSelectMedia" class="form-control">
+                        <option value="">Select Event</option>
+                    </select>
+                    <input type="file" id="mediaFile" accept="image/*,video/*">
+                    <select id="fileType" class="form-control">
+                        <option value="PHOTO">Photo</option>
+                        <option value="VIDEO">Video</option>
+                    </select>
+                    <input type="text" id="mediaName" placeholder="Media Name (Optional)">
+                    <button class="btn btn-primary" onclick="uploadMedia()">Upload Media</button>
+                </div>
+                <div id="mediaContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Event Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Events</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">Event Management System</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="events.html" class="nav-link">Browse Events</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="register.html" class="nav-link">Register</a></li>
+                <li><a href="admin.html" class="nav-link">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Browse Events</h1>
+
+        <div class="filter-section">
+            <input type="text" id="searchBox" placeholder="Search events by title, location...">
+            <button class="btn btn-secondary" onclick="filterEvents()">Search</button>
+            <button class="btn btn-secondary" onclick="loadUpcomingEvents()">Upcoming</button>
+            <button class="btn btn-secondary" onclick="loadPastEvents()">Past</button>
+            <button class="btn btn-secondary" onclick="loadAllEvents()">All</button>
+        </div>
+
+        <div id="eventsContainer" class="events-grid">
+            <p>Loading events...</p>
+        </div>
+    </div>
+
+    <!-- Event Details Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="eventDetails"></div>
+            <button id="registerBtn" class="btn btn-primary" onclick="registerForEvent()">Register</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Event Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/events.js"></script>
+</body>
+</html>

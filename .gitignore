@@ -1,0 +1,16 @@
+target/
+.vscode/
+.github/java-upgrade/
+
+*.class
+*.jar
+*.war
+*.ear
+
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+Thumbs.db
